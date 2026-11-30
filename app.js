@@ -100,7 +100,7 @@ function pivot(){
   function short(p){return p.replace('產業人才投資方案','產投').replace('分署自辦在職訓練','自辦在職').replace('金融研訓院課程（金管會）','金融研訓院').replace('產業新尖兵計畫','新尖兵').replace('區域產業據點','產業據點').replace('青年職訓專班','青年專班')}
   var h='<table class="pivot"><thead><tr><th class="rh">縣市</th>'+plans.map(function(p){return '<th title="'+esc(p)+'">'+esc(short(p))+'</th>'}).join('')+'</tr></thead><tbody>';
   cities.forEach(function(ci){h+='<tr><th class="rh">'+esc(ci)+'</th>';plans.forEach(function(p){var v=m[ci+'|'+p]||0;var a=v?(0.15+0.85*v/mx):0;var on=F.city===ci&&F.plan===p;
-    h+=v?'<td data-c="'+esc(ci)+'" data-p="'+esc(p)+'" class="'+(on?'on':'')+'" style="background:rgba(var(--heat),'+a.toFixed(2)+');color:'+(a>.5?'#fff':'var(--tx)')+'" title="'+esc(ci)+' × '+esc(p)+'：'+v+' 筆">'+v+'</td>':'<td class="z">0</td>'});h+='</tr>'});
+    h+=v?'<td data-c="'+esc(ci)+'" data-p="'+esc(p)+'" class="'+(on?'on':'')+'" style="background:rgba(var(--heat),'+a.toFixed(2)+');color:'+(a>(document.documentElement.dataset.theme?.5:.7)?'#fff':'var(--tx)')+';font-weight:'+(v?600:400)+'" title="'+esc(ci)+' × '+esc(p)+'：'+v+' 筆">'+v+'</td>':'<td class="z">0</td>'});h+='</tr>'});
   h+='</tbody></table>';var el=$('pivot');el.innerHTML=cities.length?h:'<div class="empty">沒有資料</div>';
   el.onclick=function(e){var td=e.target.closest('td[data-c]');if(!td)return;if(F.city===td.dataset.c&&F.plan===td.dataset.p){F.city='';F.plan=''}else{F.city=td.dataset.c;F.plan=td.dataset.p}syncSel();render()};
 }
@@ -138,8 +138,8 @@ document.querySelectorAll('#tbl th').forEach(function(th){th.onclick=function(){
 function go(d){page+=d;render();$('sec-results').scrollIntoView({behavior:'smooth'})}
 $('prev').onclick=$('prev2').onclick=function(){go(-1)};$('next').onclick=$('next2').onclick=function(){go(1)};
 // 配色
-var THEMES=['','obsidian','light'],TN={'':'深海藍','obsidian':'曜石黑','light':'明亮白'};
-function cycle(){var cur=document.documentElement.dataset.theme||'';var nx=THEMES[(THEMES.indexOf(cur)+1)%3];if(nx)document.documentElement.dataset.theme=nx;else delete document.documentElement.dataset.theme;try{localStorage.setItem('ck-theme',nx)}catch(e){}toast('配色：'+TN[nx])}
+var THEMES=['','navy','obsidian'],TN={'':'職訓明亮','navy':'深海藍','obsidian':'曜石黑'};
+function cycle(){var cur=document.documentElement.dataset.theme||'';var nx=THEMES[(THEMES.indexOf(cur)+1)%3];if(nx)document.documentElement.dataset.theme=nx;else delete document.documentElement.dataset.theme;try{localStorage.setItem('ck-theme-v2',nx)}catch(e){}render();toast('配色：'+TN[nx])}
 $('themeBtn').onclick=cycle;$('themeBtn2').onclick=cycle;
 // 手機選單
 function closeSide(){$('side').classList.remove('open');$('scrim').classList.remove('open')}
