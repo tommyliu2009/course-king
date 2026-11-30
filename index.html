@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7374EDFKBH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7374EDFKBH');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>課程王｜全國職訓課程查詢統計台（產投、在職、職前、產業新尖兵）</title>
+<meta name="description" content="課程王整理勞動部勞動力發展署在職訓練網、產業新尖兵計畫、職前訓練與其他政府單位的公開開課資料，可依關鍵字、訓練計畫、縣市、課程主題與報名狀態查詢，點課名直達官網報名。每日自動更新。">
+<meta name="keywords" content="職訓課程,產業人才投資方案,產投課程,在職訓練,職前訓練,產業新尖兵,失業職訓,課程查詢,勞動力發展署">
+<link rel="canonical" href="https://web21.subsidyking.tw/">
+<meta name="theme-color" content="#13172b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="課程王">
+<meta property="og:title" content="課程王｜全國職訓課程查詢統計台">
+<meta property="og:description" content="一次查全國產投、在職、職前與產業新尖兵課程，依縣市、主題、報名狀態篩選，點課名直達官網報名。">
+<meta property="og:url" content="https://web21.subsidyking.tw/">
+<meta property="og:image" content="https://web21.subsidyking.tw/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b7cfa'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E課%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"課程王","alternateName":"課程王查詢統計台","url":"https://web21.subsidyking.tw/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"仁禾管理顧問","email":"renhe74123@gmail.com"}},{"@type":"Dataset","name":"課程王：全國職訓與政府開課資料","description":"彙整勞動部勞動力發展署在職訓練網（產業人才投資方案、分署自辦在職訓練、區域產業據點）、產業新尖兵計畫網、政府資料開放平臺職業訓練課程資訊（職前訓練）與金融研訓院開放資料的開課資訊，每日更新。","url":"https://web21.subsidyking.tw/","inLanguage":"zh-Hant","isAccessibleForFree":true,"license":"https://data.gov.tw/license","creator":{"@type":"Organization","name":"仁禾管理顧問"},"dateModified":"2026-11-30T23:14:48+08:00","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://web21.subsidyking.tw/data/courses.json"}]}]}</script>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('ck-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="layout">
+<aside class="side" id="side">
+  <div class="brand"><div class="logo">課</div><div><b>課程王</b><small>查詢統計台・COURSE FINDER</small></div></div>
+  <nav>
+    <a href="#sec-filter"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></i>查詢條件</a>
+    <a href="#sec-month"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>各月課程</a>
+    <a href="#sec-plan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></i>訓練計畫<span class="pill" id="navPlan">0</span></a>
+    <a href="#sec-theme"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i>課程主題</a>
+    <a href="#sec-city"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>縣市分布</a>
+    <a href="#sec-results"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></i>查詢結果<span class="pill" id="navRes">0</span></a>
+    <a href="https://ojt.wda.gov.tw/ClassSearch" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg></i>官網查課程<span class="ext">↗</span></a>
+    <a href="about.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i>關於與資料來源</a>
+  </nav>
+  <label class="upload"><input type="file" id="csvFile" accept=".csv,text/csv" hidden><span>＋ 上傳 CSV 資料</span></label>
+  <p class="upnote" id="upNote">可載入自己的 CSV（只在你的瀏覽器處理，不會上傳）</p>
+  <div class="sidebtns"><button type="button" class="ghost" id="themeBtn2">◐ 切換配色</button><button type="button" class="ghost" id="clearBtn2">✕ 清除條件</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main">
+  <header class="top">
+    <button class="menu" id="menuBtn" aria-label="開啟選單">☰</button>
+    <h1>課程王查詢</h1>
+    <div class="status"><span class="dot"></span><span id="statusTxt">載入中…</span><span class="date" id="buildDateWrap"><span id="buildDate">2026/11/30</span></span></div>
+    <div class="hdad"><b>仁禾管理顧問</b><br><a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><br><a href="https://line.me/R/ti/p/@891tcxhu" target="_blank" rel="noopener">LINE 官方帳號：@891tcxhu</a></div>
+    <div class="icons"><button class="circle" id="themeBtn" title="切換配色" aria-label="切換配色">◐</button><span class="circle initials" title="課程王">課</span></div>
+  </header>
+  <div class="mad"><b>仁禾管理顧問</b><br><a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><br><a href="https://line.me/R/ti/p/@891tcxhu" target="_blank" rel="noopener">LINE 官方帳號：@891tcxhu</a></div>
+  <div class="subhead">
+    <div><h2>查詢與統計</h2><p class="muted" id="srcLine">資料載入中…</p></div>
+    <div class="acts"><button type="button" class="btn dark" id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> 複製結果（可貼 Excel）</button><button type="button" class="btn blue" id="csvBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg> 下載 CSV</button></div>
+  </div>
+  <section class="kpis">
+    <div class="kpi"><span class="ki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><div><b id="k1">0 筆</b><small id="k1s">符合課程・全部 0</small></div></div>
+    <div class="kpi"><span class="ki g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b id="k2">0 筆</b><small>開放報名中・尚未開課</small></div></div>
+    <div class="kpi"><span class="ki a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="k3">0 筆</b><small>尚未開放報名</small></div></div>
+    <div class="kpi"><span class="ki p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b id="k4">0 個</b><small>上課縣市・不含未註明</small></div></div>
+  </section>
+  <section class="grid2">
+    <div class="card" id="sec-filter">
+      <div class="ch"><h3>查詢條件 <span class="badge" id="fcount">0</span></h3></div>
+      <p class="hint">＋ 輸入關鍵字或選擇條件，下方圖表與結果會即時更新</p>
+      <label class="fl">關鍵字（課程名稱／地點／單位，空白分隔多詞）<input id="q" type="search" placeholder="例：Python、無人機、楊梅" autocomplete="off"></label>
+      <div class="fgrid">
+        <label class="fl">訓練計畫<select id="f-plan"></select></label>
+        <label class="fl">對象類別<select id="f-grp"></select></label>
+        <label class="fl">上課地點<select id="f-city"></select></label>
+        <label class="fl">課程主題<select id="f-theme"></select></label>
+        <label class="fl">報名狀態<select id="f-status"></select></label>
+        <label class="fl">開課月份（起）<select id="f-m1"></select></label>
+        <label class="fl">開課月份（迄）<select id="f-m2"></select></label>
+        <label class="fl">資料來源<select id="f-src"></select></label>
+      </div>
+      <div class="ffoot"><span class="muted" id="fstate">未設定條件</span><button type="button" class="btn rust" id="clearBtn">清除條件</button></div>
+    </div>
+    <div class="card" id="sec-plan">
+      <div class="ch"><h3>訓練計畫別</h3><span class="tag">PLAN</span></div>
+      <p class="hint">點選長條可套用／取消篩選</p>
+      <div class="hbars" id="planBars"></div>
+    </div>
+  </section>
+  <section class="grid2">
+    <div class="card" id="sec-month">
+      <div class="ch"><h3>各月課程數</h3><div class="seg"><button type="button" class="on" data-mm="ts">開課月份</button><button type="button" data-mm="rs">開放報名月份</button></div></div>
+      <div class="legend" id="legend"></div>
+      <div class="vchart" id="monthChart"></div>
+    </div>
+    <div class="card" id="sec-theme">
+      <div class="ch"><h3>課程主題</h3><span class="tag">THEME</span></div>
+      <p class="hint">依課程名稱關鍵字歸類，一門課可計入多個主題</p>
+      <div class="hbars scroll" id="themeBars"></div>
+    </div>
+  </section>
+  <section class="grid2">
+    <div class="card" id="sec-city">
+      <div class="ch"><h3>上課縣市別 <span class="badge" id="cityCount">0</span></h3><span class="tag">CITY</span></div>
+      <p class="hint">點選長條可套用／取消篩選</p>
+      <div class="hbars scroll" id="cityBars"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>縣市 × 訓練計畫</h3><span class="tag">PIVOT</span></div>
+      <p class="hint">顏色愈深課程愈多；點選格子同時篩選縣市與計畫</p>
+      <div class="pivotwrap" id="pivot"></div>
+    </div>
+  </section>
+  <section class="card" id="sec-results">
+    <div class="ch"><h3>查詢結果 <span class="badge" id="resCount">0</span></h3>
+      <div class="pager"><button type="button" class="btn dark sm" id="prev">上一頁</button><span id="pageInfo">1 / 1</span><button type="button" class="btn dark sm" id="next">下一頁</button></div></div>
+    <p class="hint">點課程名稱可開啟該課程的官網頁面（另開分頁）；點欄位標題可排序。報名日期與名額以官網為準。</p>
+    <div class="tablewrap"><table id="tbl"><thead><tr>
+      <th data-k="name">課程名稱</th><th data-k="city">縣市</th><th data-k="addr">上課地點</th><th data-k="rs">開放報名</th><th data-k="ts">開課日期</th><th data-k="plan">訓練計畫</th><th data-k="target">對象</th><th data-k="st">狀態</th>
+    </tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="pager bottom"><button type="button" class="btn dark sm" id="prev2">上一頁</button><span id="pageInfo2">1 / 1</span><button type="button" class="btn dark sm" id="next2">下一頁</button></div>
+  </section>
+  <footer class="foot">
+    <p>資料來源：勞動部勞動力發展署<a href="https://ojt.wda.gov.tw/" target="_blank" rel="noopener">在職訓練網</a>、<a href="https://elite.taiwanjobs.gov.tw/" target="_blank" rel="noopener">產業新尖兵計畫網</a>、<a href="https://data.gov.tw/dataset/6060" target="_blank" rel="noopener">政府資料開放平臺（職業訓練課程資訊）</a>、<a href="https://data.gov.tw/dataset/59296" target="_blank" rel="noopener">產業人才投資方案課程</a>、<a href="https://data.gov.tw/dataset/13312" target="_blank" rel="noopener">金融研訓院金融訓練精選課程</a>。本站為民間整理，非政府官方網站；報名資格、日期與費用請以各官網公告為準。</p>
+    <p><a href="about.html">關於本站與資料說明</a>・<a href="data/courses.json">開放下載 JSON</a>・每日自動更新</p>
+    <div class="ad foot-ad"><b>仁禾管理顧問</b><br><a href="mailto:renhe74123@gmail.com">renhe74123@gmail.com</a><br><a href="https://line.me/R/ti/p/@891tcxhu" target="_blank" rel="noopener">LINE 官方帳號：@891tcxhu</a></div>
+  </footer>
+</main>
+</div>
+<div class="tip" id="tip"></div>
+<script src="data/courses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

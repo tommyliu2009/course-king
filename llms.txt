@@ -1,0 +1,7 @@
+# 課程王（web21.subsidyking.tw）
+> 全國職訓與政府開課資料查詢統計台：產業人才投資方案、分署自辦在職訓練、區域產業據點、產業新尖兵計畫、職前訓練（含青年職訓專班）、金融研訓院課程。每日自動更新，點課名可連到官網報名。
+
+- 首頁查詢：https://web21.subsidyking.tw/
+- 關於與資料來源：https://web21.subsidyking.tw/about.html
+- 原始整理資料（JSON）：https://web21.subsidyking.tw/data/courses.json
+- 維護：仁禾管理顧問（renhe74123@gmail.com，LINE 官方帳號：@891tcxhu）
