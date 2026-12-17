@@ -127,7 +127,7 @@ function toast(t){var d=document.createElement('div');d.className='toast';d.text
 $('copyBtn').onclick=function(){var t=[COLS.map(function(x){return x[0]})].concat(rowsOut()).map(function(r){return r.map(function(v){return String(v).replace(/[\t\n\r]+/g,' ')}).join('\t')}).join('\n');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('已複製 '+CUR.length+' 筆，可直接貼到 Excel')},function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已複製 '+CUR.length+' 筆')})};
 $('csvBtn').onclick=function(){var t=[COLS.map(function(x){return x[0]})].concat(rowsOut()).map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
-  var b=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='課程王_'+TODAY.replace(/-/g,'')+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+  var b=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='台灣課程網_'+TODAY.replace(/-/g,'')+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
 // 篩選事件
 var qt;$('q').oninput=function(){clearTimeout(qt);var v=this.value;qt=setTimeout(function(){F.q=v.trim();page=1;render()},180)};
 ['plan','grp','city','theme','status','m1','m2','src'].forEach(function(k){$('f-'+k).onchange=function(){F[k]=this.value;page=1;render()}});
